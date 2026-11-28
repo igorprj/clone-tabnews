@@ -10,7 +10,7 @@ async function query(queryObject) {
   });
   await client.connect();
   const result = await client.query(queryObject);
-  client.end();
+  await client.end();
   return result;
 }
 
