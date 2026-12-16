@@ -11,14 +11,13 @@ async function status(request, response) {
 
   const databaseName = process.env.POSTGRES_DATABASE;
   const databaseOpenedConnections = await database.query({
-    text: "SELECT count(*) FROM pg_stat_activity WHERE datname = $1 AND state = 'active';",
+    text: "SELECT count(*) FROM pg_stat_activity WHERE datname = $1;",
     values: [databaseName],
   });
 
-  const databaseOpenedConnectionsValue =
-    databaseOpenedConnections.rows[0].count;
-
-  console.log(databaseOpenedConnectionsValue);
+  const databaseOpenedConnectionsValue = parseInt(
+    databaseOpenedConnections.rows[0].count,
+  );
 
   response.status(200).json({
     update_at: updateAt,
@@ -26,7 +25,7 @@ async function status(request, response) {
       database: {
         version: databaseVersionValue,
         max_connections: parseInt(maxConnectionValue),
-        opened_connections: parseInt(databaseOpenedConnectionsValue),
+        opened_connections: databaseOpenedConnectionsValue,
       },
     },
   });
