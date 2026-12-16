@@ -11,7 +11,7 @@ async function status(request, response) {
 
   const databaseName = process.env.POSTGRES_DATABASE;
   const databaseOpenedConnections = await database.query({
-    text: "SELECT count(*) FROM pg_stat_activity WHERE datname = $1;",
+    text: "SELECT count(*) FROM pg_stat_activity WHERE datname = $1 AND state = 'active';",
     values: [databaseName],
   });
 
